@@ -144,10 +144,11 @@ const navItems = [
       update();
 
       // ===== إحصائيات الزيارات (GoatCounter) =====
-      // ١) تسجيل مصدر الزيارة مرة واحدة لكل جلسة: لينكدإن / واتساب / أخرى
+      // ١) تسجيل مصدر الزيارة مرة واحدة لكل زائر كل 8 ساعات (مثل طريقة GoatCounter): لينكدإن / واتساب / أخرى
       const GC = "https://mohdalshehri.goatcounter.com";
       try {
-        if (!sessionStorage.getItem("gc-src")) {
+        const last = Number(localStorage.getItem("gc-src-at") || 0);
+        if (Date.now() - last > 8 * 3600 * 1000) {
           const q = new URLSearchParams(location.search);
           const utm = (q.get("utm_source") || "").toLowerCase();
           let ref = "";
@@ -155,7 +156,7 @@ const navItems = [
           let src = "other";
           if (utm.includes("linkedin") || utm === "lnkd" || /(^|\.)linkedin\.com$|(^|\.)lnkd\.in$/.test(ref)) src = "linkedin";
           else if (utm.includes("whatsapp") || utm === "wa" || /whatsapp/.test(ref)) src = "whatsapp";
-          sessionStorage.setItem("gc-src", src);
+          localStorage.setItem("gc-src-at", String(Date.now()));
           let tries = 0;
           const send = () => {
             if (window.goatcounter && window.goatcounter.count) {
