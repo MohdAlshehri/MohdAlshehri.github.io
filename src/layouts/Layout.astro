@@ -26,8 +26,6 @@ const path = Astro.url.pathname;
 const altPath = swapPath(lang, path);
 const base = onHome ? "" : home(lang);
 const year = new Date().getFullYear();
-// إحصائيات الزيارات (GoatCounter) — لوحة عامة بدون مفاتيح سرية
-const stats = "https://mohdalshehri.goatcounter.com";
 
 // روابط كاملة لمحركات البحث ومعاينة الروابط
 const origin = "https://mohdalshehri.github.io";
@@ -118,10 +116,6 @@ const navItems = [
     <footer class="foot">
       <div class="wrap foot-in">
         <p>© {year} {s.name}</p>
-        {!onHome && <p class="visits" data-visits-box>
-          {s.visits}: <b data-visits dir="ltr">—</b>
-          <a class="foot-link" href={stats} target="_blank" rel="noopener">{s.visitSources}</a>
-        </p>}
         <p>{s.credit} - {lang === "en" ? "Contact:" : "للتواصل:"} <a class="foot-link" href={`tel:${contact.phone}`} dir="ltr">0564824329</a></p>
       </div>
     </footer>
@@ -149,33 +143,58 @@ const navItems = [
       addEventListener("resize", update);
       update();
 
-      // عدد الزيارات الكلي: البطاقة ورابط الإحصائيات ظاهران دائماً، والرقم يظهر عند وصوله (يتحدث كل بضع ساعات)
-      fetch("https://mohdalshehri.goatcounter.com/counter/TOTAL.json")
-        .then((r) => (r.ok ? r.json() : Promise.reject()))
-        .then((d) => {
-          const total = parseInt(String(d.count).replace(/[^0-9]/g, ""), 10);
-          if (!total) return;
-          const fmt = (n) => n.toLocaleString("en-US");
-          document.querySelectorAll("[data-visits-box]").forEach((box) => {
-            const out = box.querySelector("[data-visits]");
-            // عدّ تصاعدي مرة واحدة عند ظهور العداد في الشاشة
-            if (reduce || !("IntersectionObserver" in window)) { out.textContent = fmt(total); return; }
-            out.textContent = "0";
-            const io = new IntersectionObserver((entries) => {
-              if (!entries[0].isIntersecting) return;
-              io.disconnect();
-              const t0 = performance.now(), dur = 1400;
-              const step = (t) => {
-                const k = Math.min(1, (t - t0) / dur);
-                out.textContent = fmt(Math.round(total * (1 - Math.pow(1 - k, 3))));
-                if (k < 1) requestAnimationFrame(step);
-              };
-              requestAnimationFrame(step);
-            }, { threshold: 0.6 });
-            io.observe(box);
-          });
-        })
-        .catch(() => {});
+      // ===== إحصائيات الزيارات (GoatCounter) =====
+      // ١) تسجيل مصدر الزيارة مرة واحدة لكل جلسة: لينكدإن / واتساب / أخرى
+      const GC = "https://mohdalshehri.goatcounter.com";
+      try {
+        if (!sessionStorage.getItem("gc-src")) {
+          const q = new URLSearchParams(location.search);
+          const utm = (q.get("utm_source") || "").toLowerCase();
+          let ref = "";
+          try { ref = document.referrer ? new URL(document.referrer).hostname : ""; } catch (e) {}
+          let src = "other";
+          if (utm.includes("linkedin") || utm === "lnkd" || /(^|\.)linkedin\.com$|(^|\.)lnkd\.in$/.test(ref)) src = "linkedin";
+          else if (utm.includes("whatsapp") || utm === "wa" || /whatsapp/.test(ref)) src = "whatsapp";
+          sessionStorage.setItem("gc-src", src);
+          let tries = 0;
+          const send = () => {
+            if (window.goatcounter && window.goatcounter.count) {
+              window.goatcounter.count({ path: "src-" + src, title: "source: " + src, event: true });
+            } else if (tries++ < 40) setTimeout(send, 250);
+          };
+          send();
+        }
+      } catch (e) {}
+
+      // ٢) عرض الأرقام مباشرة في الصفحة (GoatCounter يحدّثها كل بضع ساعات)
+      const fmt = (n) => n.toLocaleString("en-US");
+      const countUp = (el, total) => {
+        if (reduce || total === 0) { el.textContent = fmt(total); return; }
+        const t0 = performance.now(), dur = 1400;
+        const step = (t) => {
+          const k = Math.min(1, (t - t0) / dur);
+          el.textContent = fmt(Math.round(total * (1 - Math.pow(1 - k, 3))));
+          if (k < 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      };
+      const getCount = (key) =>
+        fetch(`${GC}/counter/${encodeURIComponent(key)}.json`)
+          .then((r) => (r.status === 404 ? { count: "0" } : r.ok ? r.json() : Promise.reject()))
+          .then((d) => parseInt(String(d.count).replace(/[^0-9]/g, ""), 10) || 0);
+      const srcEls = [...document.querySelectorAll("[data-stat]")];
+      const totalEl = document.querySelector("[data-stat-total]");
+      if (srcEls.length) {
+        Promise.allSettled(srcEls.map((el) => getCount(el.dataset.stat))).then(async (res) => {
+          if (res.every((r) => r.status === "rejected")) return; // تعذّر الاتصال: تبقى الشرطات
+          const nums = res.map((r) => (r.status === "fulfilled" ? r.value : 0));
+          srcEls.forEach((el, i) => countUp(el, nums[i]));
+          // الإجمالي = مجموع المصادر، وإن لم تُسجَّل مصادر بعد نعرض إجمالي الموقع
+          let total = nums.reduce((x, y) => x + y, 0);
+          if (total === 0) { try { total = await getCount("TOTAL"); } catch (e) {} }
+          if (totalEl) countUp(totalEl, total);
+        });
+      }
 
       // قائمة الجوال
       const menuBtn = document.querySelector(".menu-btn");
@@ -241,9 +260,6 @@ const navItems = [
       .foot-in { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-block: 22px; border-top: 1px solid #22355c; }
       .foot a { color: #fff; }
       .foot-link { text-decoration: underline; text-underline-offset: 3px; }
-      .visits { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
-      .visits b { color: #fff; font-family: var(--f-display); font-weight: 600; }
-      .visits a { display: inline-flex; align-items: center; min-height: 32px; }
     </style>
   </body>
 </html>
