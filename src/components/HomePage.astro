@@ -20,14 +20,10 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
     <div class="wrap hero-grid">
       <div class="hero-text">
         <div class="stats" aria-label={s.statsLabel} data-paths={JSON.stringify(allPaths)}>
-          <div class="st st-total">
-            <span class="st-head"><span class="pulse" aria-hidden="true"></span>{s.statsLive}</span>
-            <b data-stat-total dir="ltr">—</b>
-            <span class="st-lab">{s.statsTotal}</span>
-          </div>
-          <div class="st"><b data-stat="src-linkedin" dir="ltr">—</b><span class="st-lab">{s.statsLinkedin}</span></div>
-          <div class="st"><b data-stat="src-whatsapp" dir="ltr">—</b><span class="st-lab">{s.statsWhatsapp}</span></div>
-          <div class="st"><b data-stat-other dir="ltr">—</b><span class="st-lab">{s.statsOther}</span></div>
+          <span class="pulse" aria-hidden="true"></span>
+          <span class="st-live">{s.statsLive}</span>
+          <b data-stat-total dir="ltr">—</b>
+          <span class="st-lab">{s.statsTotal}</span>
         </div>
         <p class="who">{s.name}<span class="who-role">{s.title}</span></p>
         <h1 id="hero-title">{s.heroLead}</h1>
@@ -206,27 +202,16 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   html[lang="en"] h1 { letter-spacing: -0.035em; line-height: 1.02; max-width: 14ch; }
   .lead { margin-top: 20px; font-size: clamp(1.05rem, 1.5vw, 1.2rem); color: var(--ink-2); max-width: 36rem; }
   .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
-  /* ---------- إحصائيات الزيارات أعلى الصفحة ---------- */
-  .stats { display: grid; grid-template-columns: 1.3fr 1fr 1fr 1fr; margin-bottom: 30px; max-width: 40rem; background: var(--white); border: 1px solid var(--mist); border-radius: 16px; overflow: hidden; box-shadow: 0 18px 36px -30px rgba(11,30,63,.45); }
-  .st { display: grid; align-content: center; gap: 2px; padding: 14px 16px; border-inline-start: 1px solid var(--mist-2); }
-  .st:first-child { border-inline-start: 0; }
-  .st b { font-family: var(--f-display); font-weight: 700; font-size: 1.55rem; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; text-align: start; }
-  .st-total { background: var(--ink); }
-  .st-total b { color: #fff; font-size: 1.9rem; }
-  .st-total .st-lab { color: #c9d4ea; }
-  .st-head { display: flex; align-items: center; gap: 7px; font-size: .78rem; color: #8fe9c4; }
-  .st-lab { font-size: .82rem; color: var(--slate); line-height: 1.35; }
+  /* ---------- عدد الزوار أعلى الصفحة ---------- */
+  .stats { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 26px; padding: 10px 18px 10px 16px; border-radius: 999px; background: var(--ink); color: #c9d4ea; box-shadow: 0 14px 30px -20px rgba(11,30,63,.6); }
+  .stats b { font-family: var(--f-display); font-weight: 700; font-size: 1.35rem; line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+  .st-live { font-size: .8rem; color: #8fe9c4; padding-inline-end: 10px; border-inline-end: 1px solid #2f4a80; }
+  .st-lab { font-size: .9rem; }
   .pulse { position: relative; inline-size: 8px; block-size: 8px; border-radius: 50%; background: #4ee0a8; flex: none; }
   .pulse::after { content: ""; position: absolute; inset: -5px; border-radius: 50%; border: 2px solid #4ee0a8; animation: ping 2s ease-out infinite; }
   @keyframes ping { from { transform: scale(.5); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } }
-  @media (max-width: 560px) {
-    .stats { grid-template-columns: 1fr 1fr 1fr; margin-bottom: 24px; }
-    .st-total { grid-column: 1 / -1; grid-template-columns: auto 1fr; align-items: baseline; column-gap: 12px; }
-    .st-total .st-head { grid-column: 1 / -1; }
-    .st:nth-child(2) { border-inline-start: 0; }
-    .st { padding: 12px 14px; }
-  }
+  @media (max-width: 860px) { .stats { justify-self: start; margin-bottom: 22px; } }
   .focus { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 28px; color: var(--slate); font-size: .95rem; }
   .focus li { display: flex; align-items: center; gap: 8px; }
   .focus li::before { content: ""; inline-size: 7px; block-size: 7px; border-radius: 50%; border: 1.5px solid var(--volt); }
