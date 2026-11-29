@@ -4,6 +4,9 @@ import BeforeAfter from "./BeforeAfter.astro";
 import Icon from "./Icon.astro";
 import { site, contact, journey, achievements, certifications, recommendations, tools } from "../data/site.js";
 import { workProjects, productProjects } from "../data/projects.js";
+import { projects } from "../data/projects.js";
+// كل صفحات الموقع (عربي وإنجليزي) لجمع زياراتها من أول يوم
+const allPaths = ["/", "/en/", ...projects.flatMap((p) => [`/work/${p.slug}/`, `/en/work/${p.slug}/`])];
 import { tx, workUrl } from "../data/i18n.js";
 
 const { lang = "ar" } = Astro.props;
@@ -16,7 +19,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
       <div class="hero-text">
-        <div class="stats" aria-label={s.statsLabel}>
+        <div class="stats" aria-label={s.statsLabel} data-paths={JSON.stringify(allPaths)}>
           <div class="st st-total">
             <span class="st-head"><span class="pulse" aria-hidden="true"></span>{s.statsLive}</span>
             <b data-stat-total dir="ltr">—</b>
@@ -24,7 +27,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
           </div>
           <div class="st"><b data-stat="src-linkedin" dir="ltr">—</b><span class="st-lab">{s.statsLinkedin}</span></div>
           <div class="st"><b data-stat="src-whatsapp" dir="ltr">—</b><span class="st-lab">{s.statsWhatsapp}</span></div>
-          <div class="st"><b data-stat="src-other" dir="ltr">—</b><span class="st-lab">{s.statsOther}</span></div>
+          <div class="st"><b data-stat-other dir="ltr">—</b><span class="st-lab">{s.statsOther}</span></div>
         </div>
         <p class="who">{s.name}<span class="who-role">{s.title}</span></p>
         <h1 id="hero-title">{s.heroLead}</h1>

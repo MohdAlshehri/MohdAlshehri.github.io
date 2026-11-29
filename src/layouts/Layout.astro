@@ -183,17 +183,23 @@ const navItems = [
         fetch(`${GC}/counter/${encodeURIComponent(key)}.json`)
           .then((r) => (r.status === 404 ? { count: "0" } : r.ok ? r.json() : Promise.reject()))
           .then((d) => parseInt(String(d.count).replace(/[^0-9]/g, ""), 10) || 0);
-      const srcEls = [...document.querySelectorAll("[data-stat]")];
-      const totalEl = document.querySelector("[data-stat-total]");
-      if (srcEls.length) {
-        Promise.allSettled(srcEls.map((el) => getCount(el.dataset.stat))).then(async (res) => {
+      // الإجمالي = مجموع زيارات كل صفحات الموقع من أول يوم (نفس أرقام قسم Pages في GoatCounter)
+      // لينكدإن وواتساب من تسجيل المصدر، و«مصادر أخرى» = الباقي، فيكون مجموع الثلاثة = الإجمالي
+      const box = document.querySelector("[data-paths]");
+      if (box) {
+        const paths = JSON.parse(box.dataset.paths || "[]");
+        const totalEl = box.querySelector("[data-stat-total]");
+        const otherEl = box.querySelector("[data-stat-other]");
+        const srcEls = [...box.querySelectorAll("[data-stat]")];
+        Promise.allSettled([...paths.map(getCount), ...srcEls.map((el) => getCount(el.dataset.stat))]).then((res) => {
           if (res.every((r) => r.status === "rejected")) return; // تعذّر الاتصال: تبقى الشرطات
           const nums = res.map((r) => (r.status === "fulfilled" ? r.value : 0));
-          srcEls.forEach((el, i) => countUp(el, nums[i]));
-          // الإجمالي = مجموع المصادر، وإن لم تُسجَّل مصادر بعد نعرض إجمالي الموقع
-          let total = nums.reduce((x, y) => x + y, 0);
-          if (total === 0) { try { total = await getCount("TOTAL"); } catch (e) {} }
-          if (totalEl) countUp(totalEl, total);
+          const total = nums.slice(0, paths.length).reduce((x, y) => x + y, 0);
+          const srcNums = nums.slice(paths.length);
+          const known = srcNums.reduce((x, y) => x + y, 0);
+          countUp(totalEl, Math.max(total, known));
+          srcEls.forEach((el, i) => countUp(el, srcNums[i]));
+          countUp(otherEl, Math.max(0, total - known));
         });
       }
 
