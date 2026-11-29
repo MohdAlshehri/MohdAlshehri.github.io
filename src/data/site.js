@@ -15,7 +15,7 @@ export const site = {
   ar: {
     name: "محمد الشهري",
     title: "أخصائي إدارة صحية | التحول الرقمي وأتمتة سير العمل ومتابعة الأداء",
-    classification: "مصنّف أخصائي من الهيئة السعودية للتخصصات الصحية",
+    classification: "أخصائي مصنّف من الهيئة السعودية للتخصصات الصحية",
     location: "عسير، المملكة العربية السعودية",
     metaDescription:
       "محمد الشهري — أخصائي إدارة صحية يحوّل الإجراءات الورقية في المستشفيات والأكاديميات والجمعيات إلى أنظمة رقمية تعمل.",
@@ -97,7 +97,7 @@ export const site = {
   en: {
     name: "Mohammed Alshehri",
     title: "Health Administration Specialist | Digital Transformation, Workflow Automation & Performance Monitoring",
-    classification: "Classified as Specialist by the Saudi Commission for Health Specialties",
+    classification: "Specialist classified by the Saudi Commission for Health Specialties",
     location: "Aseer, Saudi Arabia",
     metaDescription:
       "Mohammed Alshehri — a health administration specialist who turns paper-based processes in hospitals, academies and non-profits into working digital systems.",
