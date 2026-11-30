@@ -38,7 +38,7 @@ export const site = {
       },
       products: {
         title: "مشاريع مستقلة",
-        intro: "مشاريع نفّذتها خارج نطاق عملي في المستشفى، لجمعيات ومكاتب ومؤلفين وصناديق تعاونية.",
+        intro: "مشاريع نفّذتها خارج نطاق عملي بالمستشفى، لجمعيات خيرية ومكاتب محاماة وأكاديميين.",
       },
       journey: { title: "المسيرة المهنية", intro: "بدأت من خدمة العملاء، ووصلت إلى قيادة التحول الرقمي في التدريب الطبي." },
       proof: { title: "إنجازات وشهادات", intro: "نتائج حققتها ويمكن قياسها، وتعلّم لا أتوقف عنه." },
@@ -120,7 +120,7 @@ export const site = {
       },
       products: {
         title: "Independent projects",
-        intro: "Projects delivered outside my hospital role, for non-profits, offices, authors and cooperative funds.",
+        intro: "Projects I delivered outside my hospital role, for charities, law firms and academics.",
       },
       journey: { title: "Professional journey", intro: "I started in customer service and grew into leading digital transformation in medical training." },
       proof: { title: "Achievements and certifications", intro: "Measurable results I have delivered, and learning I never stop." },

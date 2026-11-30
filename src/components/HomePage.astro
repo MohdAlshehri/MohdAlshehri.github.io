@@ -107,12 +107,13 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
         <div class="products">
           {productProjects.map((p, i) => (
             <article class="product">
-              <BeforeAfter project={p} lang={lang} size="sm" />
               <div class="p-text">
                 <p class="meta">{tx(p.sector, lang)}</p>
                 <h3><a href={workUrl(lang, p.slug)}>{tx(p.title, lang)}</a></h3>
                 <p class="sum">{tx(p.summary, lang)}</p>
+                <a class="text-link case-link" href={workUrl(lang, p.slug)}>{l.readCase}<span class="sr-only">: {tx(p.title, lang)}</span></a>
               </div>
+              <div class="p-visual"><BeforeAfter project={p} lang={lang} size="sm" /></div>
             </article>
           ))}
         </div>
@@ -262,8 +263,11 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
 
   /* ---------- Work: لمسة خضراء طبية لقسم القطاع الصحي ---------- */
   #work { --volt: #0e9478; --volt-deep: #0a7660; --volt-soft: #dcf3eb; }
-  .work-list { display: grid; gap: clamp(64px, 9vw, 120px); }
-  .work { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .work-list { display: grid; gap: clamp(20px, 3vw, 32px); }
+  /* كل مشروع داخل بطاقة مستقلة */
+  .work, .product { background: var(--white); border: 1px solid var(--mist); border-radius: 22px; box-shadow: 0 1px 0 rgba(11,30,63,.03), 0 22px 44px -36px rgba(11,30,63,.35); }
+  .work { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(20px, 3vw, 40px); }
+  .work-visual, .p-visual { background: var(--paper); border-radius: 16px; padding: clamp(14px, 2vw, 24px); }
   .work:nth-child(even) .work-text { order: 2; }
   .work { position: relative; }
   .work > .node { top: calc(50% - 9px); inset-inline-start: calc(var(--line-x) - var(--gutter) - 8px); }
@@ -280,10 +284,12 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   }
 
   /* ---------- Products ---------- */
-  .products { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 64px) clamp(24px, 4vw, 48px); }
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 3vw, 32px); }
+  .product { display: flex; flex-direction: column; gap: 20px; padding: clamp(20px, 2.5vw, 32px); }
+  .product .p-visual { margin-top: auto; }
   .product.wide { grid-column: 1 / -1; display: grid; grid-template-columns: .7fr 1.3fr; gap: clamp(24px, 4vw, 56px); align-items: center; }
   .product.wide .p-text { order: -1; }
-  .p-text { margin-top: 18px; }
+  .p-text { margin: 0; }
   .product h3 { font-size: 1.35rem; }
   .product.wide h3 { font-size: clamp(1.5rem, 2.8vw, 2.1rem); }
   .product .sum { margin-block: 10px 0; }
@@ -336,10 +342,12 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
     .m-item { display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; }
     .m-ic { inline-size: 44px; block-size: 44px; margin: 0; grid-row: span 2; }
     .m-item h3 { margin: 0; align-self: end; }
-    .work-list { gap: 52px; }
-    .work { gap: 18px; }
+    .work-list { gap: 18px; }
+    .work { gap: 16px; padding: 18px; border-radius: 18px; }
+    .product { padding: 18px; gap: 16px; border-radius: 18px; }
+    .work-visual, .p-visual { padding: 10px; margin-inline: -4px; }
     .sum { margin-block: 10px 8px; }
-    .products { gap: 44px; }
+    .products { gap: 18px; }
     .journey li { padding-block: 18px; }
     .figures li { padding: 18px; }
     .proof-grid { margin-top: 40px; }
