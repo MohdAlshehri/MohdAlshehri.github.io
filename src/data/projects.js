@@ -9,6 +9,53 @@
 export const projects = [
   // ------------------------------------------------------------ WORK
   {
+    slug: "institutional-accreditation",
+    group: "work",
+    mock: "accreditation",
+    year: "2026",
+    title: { ar: "الاعتماد المؤسسي للمستشفى من الهيئة السعودية للتخصصات الصحية", en: "Institutional accreditation with the Saudi Commission for Health Specialties" },
+    summary: {
+      ar: "أنسّق ملف الاعتماد المؤسسي للمستشفى السعودي الألماني – عسير، ليصبح منشأة صحية أكاديمية معتمدة للتدريب.",
+      en: "I coordinate the institutional accreditation file for Saudi German Hospital – Aseer, so it becomes an accredited academic training institution.",
+    },
+    sector: { ar: "الحوكمة والاعتماد", en: "Governance and accreditation" },
+    role: {
+      ar: "منسق ملف الاعتماد بتكليف من الممثل النظامي للشؤون الأكاديمية والتدريب (DIO)، منذ أكتوبر 2026",
+      en: "Accreditation file coordinator, assigned by the Designated Institutional Official (DIO), since October 2026",
+    },
+    before: {
+      ar: ["بيانات موزعة على الأقسام", "تراخيص تحتاج متابعة", "محاضر لجان متفرقة", "مستندات مطلوبة للزيارة"],
+      en: ["Data spread across departments", "Licences to track", "Scattered committee minutes", "Documents due for the visit"],
+    },
+    need: {
+      ar: "الاعتماد المؤسسي يتطلب ملفاً متكاملاً يثبت جاهزية المنشأة كاملة: المدربين، والمتدربين، وبرامج الإقامة، والحوكمة. والبيانات موزعة على أقسام وبرامج متعددة.",
+      en: "Institutional accreditation requires a complete file proving the whole institution's readiness: trainers, trainees, residency programs and governance, while the data sits across many departments and programs.",
+    },
+    approach: {
+      ar: [
+        "جمعت بيانات المدربين وتراخيصهم المهنية وتابعت صلاحيتها.",
+        "أعددت بيانات المتدربين من أطباء الإقامة (Residents).",
+        "جهّزت ملفات برامج الإقامة ومستنداتها وإحصاءاتها.",
+        "وثّقت مستندات الحوكمة واجتماعات اللجان ومخرجاتها.",
+        "أعددت التقارير والإحصاءات المطلوبة لمعايير الاعتماد.",
+        "أعرض المستندات والشواهد على فريق الهيئة أثناء الزيارة، بالتعاون مع الـ DIO ونائبه (D.DIO).",
+      ],
+      en: [
+        "Compiled trainer data and professional licences, and tracked their validity.",
+        "Prepared trainee data for residents.",
+        "Prepared residency program files, documents and statistics.",
+        "Documented governance records, committee meetings and their outcomes.",
+        "Prepared the reports and statistics required by the accreditation standards.",
+        "Present the documents and evidence to the SCFHS team during the visit, together with the DIO and Deputy DIO.",
+      ],
+    },
+    results: {
+      ar: ["العمل مستمر منذ أكتوبر 2026", "الهدف: الاعتماد المؤسسي الكامل للمنشأة"],
+      en: ["Ongoing since October 2026", "Goal: full institutional accreditation"],
+    },
+    tools: ["Google Sheets", "Google Drive", "Data Studio"],
+  },
+  {
     slug: "hall-booking",
     group: "work",
     mock: "booking",
