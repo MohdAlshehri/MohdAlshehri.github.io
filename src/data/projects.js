@@ -13,7 +13,7 @@ export const projects = [
     group: "work",
     mock: "accreditation",
     year: "2026",
-    title: { ar: "الاعتماد المؤسسي للمستشفى من الهيئة السعودية للتخصصات الصحية", en: "Institutional accreditation with the Saudi Commission for Health Specialties" },
+    title: { ar: "الاعتماد المؤسسي من الهيئة السعودية للتخصصات الصحية", en: "Institutional accreditation by SCFHS" },
     summary: {
       ar: "أنسّق ملف الاعتماد المؤسسي للمستشفى السعودي الألماني – عسير، ليصبح منشأة صحية أكاديمية معتمدة للتدريب.",
       en: "I coordinate the institutional accreditation file for Saudi German Hospital – Aseer, so it becomes an accredited academic training institution.",
