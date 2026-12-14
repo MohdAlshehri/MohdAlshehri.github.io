@@ -123,3 +123,5 @@ html[lang="en"] .section-head h2 { letter-spacing: -0.025em; }
   .lined > .rail > .fill { transform: none; }
   .node { transition: none; }
 }
+
+.fit.fit-wrap { white-space: normal; }

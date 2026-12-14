@@ -100,6 +100,7 @@ export const projects = [
     group: "work",
     mock: "attendance",
     year: "2026",
+    fitTitle: true,
     title: { ar: "النظام الذكي لتتبع الحضور والمشاركة", en: "Smart attendance and participation tracking" },
     summary: {
       ar: "حضور الأطباء المقيمين يُسجّل رقمياً، وتُحفظ أوراق التحضير الموقعة تلقائياً، وتُستخرج الإحصاءات فوراً.",

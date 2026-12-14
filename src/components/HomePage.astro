@@ -87,7 +87,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
               <span class="node"></span>
               <div class="work-text">
                 <p class="meta">{tx(p.sector, lang)}<span>{p.year}</span></p>
-                <h3><a href={workUrl(lang, p.slug)}>{tx(p.title, lang)}</a></h3>
+                <h3 class={p.fitTitle ? "fit" : ""}><a href={workUrl(lang, p.slug)}>{tx(p.title, lang)}</a></h3>
                 <p class="sum">{tx(p.summary, lang)}</p>
                 <a class="text-link case-link" href={workUrl(lang, p.slug)}>{l.readCase}<span class="sr-only">: {tx(p.title, lang)}</span></a>
               </div>
@@ -128,13 +128,13 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
         </header>
         <ol class="journey">
           {journey.map((j) => (
-            <li>
+            <li class={j.current ? "current" : ""}>
               <span class="node"></span>
-              <span class="period">{tx(j.period, lang)}</span>
+              <span class="period">{j.current && <span class="now"><span class="pulse" aria-hidden="true"></span>{l.now}</span>}{tx(j.period, lang)}</span>
               <div>
-                <h3>{tx(j.title, lang)}</h3>
-                <p class="place">{tx(j.place, lang)}</p>
-                <p>{tx(j.body, lang)}</p>
+                <h3 class="fit">{tx(j.title, lang)}</h3>
+                <p class="place fit">{tx(j.place, lang)}</p>
+                <p class="jbody">{tx(j.body, lang)}</p>
               </div>
             </li>
           ))}
@@ -165,9 +165,13 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
           <div>
             <h3 class="sub">{l.recommend}</h3>
             {recommendations.map((r) => (
-              <blockquote>
-                <p>«{tx(r.quote, lang)}»</p>
-                <footer><b>{tx(r.by, lang)}</b><span>{tx(r.role, lang)}</span></footer>
+              <blockquote class="rec">
+                <span class="qmark" aria-hidden="true">”</span>
+                <p>{tx(r.quote, lang)}</p>
+                <footer>
+                  <span class="avatar" aria-hidden="true">{tx(r.by, lang).replace(/^(د\.|أ\.|Dr\.|Ms\.|Mr\.)\s*/, "").trim().charAt(0)}</span>
+                  <span class="who-r"><b>{tx(r.by, lang)}</b><span>{tx(r.role, lang)}</span></span>
+                </footer>
               </blockquote>
             ))}
           </div>
@@ -307,7 +311,18 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   .period { font-family: var(--f-display); font-weight: 600; color: var(--volt-deep); font-size: 1.05rem; }
   .journey h3 { font-size: 1.25rem; }
   .place { color: var(--ink); margin-block: 2px 8px; font-weight: 500; }
-  .journey p:last-child { color: var(--slate); max-width: 40rem; }
+  .jbody { color: var(--slate); max-width: 40rem; }
+  /* سطر واحد يصغر تلقائياً ليتسع */
+  .fit { white-space: nowrap; overflow: hidden; }
+  .journey li > div, .work-text, .p-text { min-width: 0; }
+  /* الخبرة الحالية */
+  .journey li.current { border: 1.5px solid var(--volt); border-radius: 18px; background: var(--white); padding: 22px 22px; margin-block: 8px; box-shadow: 0 18px 36px -28px rgba(44,102,255,.55); }
+  .journey li.current + li, .journey li:has(+ li.current) { border-bottom: 0; }
+  .journey li.current .node { background: var(--volt); border-color: var(--volt); box-shadow: 0 0 0 6px var(--volt-soft); }
+  .journey li.current .period { color: var(--volt); }
+  .now { display: inline-flex; align-items: center; gap: 7px; font-size: .8rem; font-weight: 600; color: #0b7d63; background: #ddf6ee; padding: 3px 10px; border-radius: 999px; margin-inline-end: 10px; vertical-align: middle; }
+  .now .pulse { position: relative; inline-size: 7px; block-size: 7px; border-radius: 50%; background: #1fbf8f; }
+  .now .pulse::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid #1fbf8f; animation: ping 2s ease-out infinite; }
   @media (max-width: 640px) { .journey li { grid-template-columns: 1fr; gap: 6px; } }
 
   /* ---------- Proof ---------- */
@@ -327,10 +342,16 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   .certs :global(svg) { color: var(--volt); flex: none; margin-top: 5px; }
   .tools { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
   .tools li { padding: 6px 14px; border-radius: 999px; background: var(--white); border: 1px solid var(--mist); font-size: .92rem; color: var(--ink); }
-  blockquote { margin: 0 0 22px; padding: 26px 28px; background: var(--white); border: 1px solid var(--mist); border-radius: 16px; }
-  blockquote p { font-family: var(--f-display); font-size: 1.2rem; color: var(--ink); line-height: 1.6; font-weight: 500; }
-  blockquote footer { margin-top: 16px; display: grid; font-size: .9rem; color: var(--slate); }
-  blockquote footer b { color: var(--ink); font-weight: 600; }
+  /* توصيات: بطاقة كحلية بعلامة اقتباس كبيرة */
+  .rec { position: relative; overflow: hidden; margin: 0 0 18px; padding: 30px 28px 24px; background: var(--ink); color: #c9d4ea; border-radius: 22px; isolation: isolate; }
+  .rec::before { content: ""; position: absolute; inset-block-start: -60px; inset-inline-end: -60px; inline-size: 180px; block-size: 180px; border-radius: 50%; background: radial-gradient(closest-side, rgba(44,102,255,.45), transparent); z-index: -1; }
+  .qmark { position: absolute; inset-block-start: -18px; inset-inline-start: 18px; font-family: Georgia, serif; font-size: 7rem; line-height: 1; color: var(--volt); opacity: .9; }
+  :global([dir="rtl"]) .qmark { transform: scaleX(-1); }
+  .rec p { position: relative; margin-top: 34px; font-family: var(--f-display); font-size: 1.12rem; line-height: 1.65; color: #fff; font-weight: 500; }
+  .rec footer { display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid #2a3f68; }
+  .avatar { flex: none; inline-size: 42px; block-size: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--volt), #8fb0ff); color: #fff; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; }
+  .who-r { display: grid; font-size: .84rem; line-height: 1.5; color: #9fb0cf; }
+  .who-r b { color: #fff; font-weight: 600; font-size: .95rem; }
   @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
 
   .rail-end { block-size: clamp(80px, 10vw, 120px); }
@@ -357,8 +378,9 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
     .sub:not(:first-child) { margin-top: 28px; }
     blockquote { padding: 20px; }
     .rail-end { block-size: 56px; }
-    .channels { margin-top: 28px; }
-    .channels a { padding: 16px; }
+    .channels { margin-top: 24px; }
+    .channels a { padding: 11px 14px; }
+    .journey li.current { padding: 16px 14px; }
   }
 
   /* ---------- Contact ---------- */
@@ -367,12 +389,13 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   .contact-in { position: relative; padding-inline-start: var(--gutter); padding-block: clamp(72px, 10vw, 120px); }
   .contact h2 { color: #fff; font-size: clamp(2rem, 5vw, 3.6rem); line-height: 1.2; max-width: 18ch; letter-spacing: -0.01em; }
   .contact > div > p { margin-top: 18px; font-size: 1.1rem; }
-  .channels { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 44px; }
-  .channels a { display: grid; gap: 4px; padding: 20px; border-radius: 14px; border: 1px solid #2a3f68; text-decoration: none; color: #fff; transition: background .2s, border-color .2s; }
+  .channels { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 36px; }
+  .channels a { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; row-gap: 0; padding: 12px 14px; border-radius: 14px; border: 1px solid #2a3f68; text-decoration: none; color: #fff; transition: background .2s, border-color .2s; }
+  .channels a :global(svg) { grid-row: span 2; margin: 0 !important; }
   .channels a:hover { background: var(--volt); border-color: var(--volt); }
-  .channels :global(svg) { color: #8fb0ff; margin-bottom: 8px; }
+  .channels :global(svg) { color: #8fb0ff; }
   .channels a:hover :global(svg) { color: #fff; }
-  .channels span { font-family: var(--f-display); font-weight: 500; font-size: 1.05rem; }
+  .channels span { font-family: var(--f-display); font-weight: 500; font-size: .98rem; }
   .channels small { color: #9fb0cf; font-size: .85rem; overflow-wrap: anywhere; text-align: start; }
   .channels a:hover small { color: #e6eeff; }
   @media (max-width: 960px) { .channels { grid-template-columns: 1fr 1fr; } }

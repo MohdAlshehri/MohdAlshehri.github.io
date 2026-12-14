@@ -78,6 +78,7 @@ export const site = {
       linkedin: "لينكدإن",
       certs: "دورات وشهادات",
       recommend: "قالوا عن عملي",
+      now: "حالياً",
       tools_title: "أدوات أعمل بها يومياً",
       viewToggle: "طريقة العرض",
       employer: "ضمن عملي في الشؤون الأكاديمية، المستشفى السعودي الألماني – عسير",
@@ -160,6 +161,7 @@ export const site = {
       linkedin: "LinkedIn",
       certs: "Courses and certifications",
       recommend: "What colleagues say",
+      now: "Current",
       tools_title: "Tools I use every day",
       viewToggle: "View",
       employer: "Delivered in my Academic Affairs role, Saudi German Hospital – Aseer",
@@ -212,7 +214,7 @@ export const journey = [
   },
   {
     period: { ar: "مايو – أكتوبر 2026", en: "May – Oct 2026" },
-    title: { ar: "منسق برامج (متدرب)", en: "Programs Coordinator (Trainee)" },
+    title: { ar: "منسق برامج البورد السعودي (متدرب)", en: "Saudi Board Programs Coordinator (Trainee)" },
     place: { ar: "الشؤون الأكاديمية، المستشفى السعودي الألماني – عسير", en: "Academic Affairs, Saudi German Hospital – Aseer" },
     body: {
       ar: "نسّقت ملفات اعتماد برامج الإقامة، وأتمتّ إجراءات التدريب، ووحّدت المنصات التشغيلية في الأكاديمية.",
@@ -220,12 +222,13 @@ export const journey = [
     },
   },
   {
+    current: true,
     period: { ar: "8 نوفمبر 2026 – الآن", en: "8 Nov 2026 – Present" },
-    title: { ar: "مسؤول الشؤون الأكاديمية (Academic Affairs Officer)", en: "Academic Affairs Officer" },
+    title: { ar: "مسؤول الشؤون الأكاديمية", en: "Academic Affairs Officer" },
     place: { ar: "الشؤون الأكاديمية والتدريب، المستشفى السعودي الألماني – عسير", en: "Academic Affairs & Training, Saudi German Hospital – Aseer" },
     body: {
-      ar: "دوام كامل. أنسّق ملف الاعتماد المؤسسي مع الهيئة السعودية للتخصصات الصحية، وأتابع بيانات برامج الإقامة والمدربين والمتدربين وتقاريرها.",
-      en: "Full time. I coordinate the institutional accreditation file with SCFHS and manage the data and reports of residency programs, trainers and trainees.",
+      ar: "دوام كامل. أنسّق برامج البورد السعودي والعربي، وملف الاعتماد المؤسسي مع الهيئة السعودية للتخصصات الصحية، وأتابع بيانات برامج الإقامة والمدربين والمتدربين وتقاريرها، وأشارك في عرض المستندات على فريق الهيئة أثناء زيارات الاعتماد.",
+      en: "Full time. I coordinate the Saudi Board and Arab Board programs and the institutional accreditation file with SCFHS, manage the data and reports of residency programs, trainers and trainees, and take part in presenting the documents to the SCFHS team during accreditation visits.",
     },
   },
 ];
@@ -278,7 +281,7 @@ export const recommendations = [
       ar: "من المواهب الواعدة التي تبحث عنها المنظمة.",
       en: "One of the promising talents the organization seeks.",
     },
-    by: { ar: "أ. عبير مشطا", en: "Ms. Abeer Mashtaa" },
+    by: { ar: "أ. عبير العقيلي", en: "Ms. Abeer Al-Aqeeli" },
     role: {
       ar: "مديرة الشؤون الأكاديمية والتدريب، المستشفى السعودي الألماني – عسير",
       en: "Academic & Training Affairs Manager, Saudi German Hospital – Aseer",

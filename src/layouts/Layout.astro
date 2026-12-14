@@ -172,6 +172,25 @@ const navItems = [
         });
       }
 
+      // يصغّر خط العناصر ذات الصنف fit حتى تتسع في سطر واحد
+      const fitAll = () => {
+        document.querySelectorAll(".fit").forEach((el) => {
+          el.style.fontSize = "";
+          el.classList.remove("fit-wrap");
+          let size = parseFloat(getComputedStyle(el).fontSize);
+          const min = Math.max(11.5, size * 0.66);
+          while (el.scrollWidth > el.clientWidth + 1 && size > min) {
+            size -= 0.5;
+            el.style.fontSize = size + "px";
+          }
+          // إذا ما اتسع حتى بأصغر حجم مقبول: يرجع لحجمه ويلتف على سطرين بدل القص
+          if (el.scrollWidth > el.clientWidth + 1) { el.style.fontSize = ""; el.classList.add("fit-wrap"); }
+        });
+      };
+      fitAll();
+      document.fonts && document.fonts.ready.then(fitAll);
+      addEventListener("resize", fitAll);
+
       // قائمة الجوال
       const menuBtn = document.querySelector(".menu-btn");
       const header = document.querySelector(".top");
