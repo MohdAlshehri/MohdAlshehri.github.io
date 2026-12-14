@@ -53,7 +53,7 @@ export const projects = [
       ar: ["العمل مستمر منذ أكتوبر 2026", "الهدف: الاعتماد المؤسسي الكامل للمنشأة"],
       en: ["Ongoing since October 2026", "Goal: full institutional accreditation"],
     },
-    tools: ["Google Sheets", "Google Drive", "Data Studio"],
+    tools: ["Google Sheets", "Google Drive", "Notion", "Dropbox", { ar: "أدوات الذكاء الاصطناعي", en: "AI tools" }],
   },
   {
     slug: "hall-booking",
