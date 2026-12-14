@@ -219,6 +219,15 @@ export const journey = [
       en: "Coordinated residency accreditation files, automated training procedures and unified the academy's operating platforms.",
     },
   },
+  {
+    period: { ar: "8 نوفمبر 2026 – الآن", en: "8 Nov 2026 – Present" },
+    title: { ar: "مسؤول الشؤون الأكاديمية (Academic Affairs Officer)", en: "Academic Affairs Officer" },
+    place: { ar: "الشؤون الأكاديمية والتدريب، المستشفى السعودي الألماني – عسير", en: "Academic Affairs & Training, Saudi German Hospital – Aseer" },
+    body: {
+      ar: "دوام كامل. أنسّق ملف الاعتماد المؤسسي مع الهيئة السعودية للتخصصات الصحية، وأتابع بيانات برامج الإقامة والمدربين والمتدربين وتقاريرها.",
+      en: "Full time. I coordinate the institutional accreditation file with SCFHS and manage the data and reports of residency programs, trainers and trainees.",
+    },
+  },
 ];
 
 // ---------- الإنجازات بالأرقام ----------
