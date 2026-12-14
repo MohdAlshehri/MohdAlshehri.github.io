@@ -145,7 +145,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
       <section id="proof" class="section">
         <header class="section-head">
           <span class="node"></span>
-          <h2>{s.sections.proof.title}</h2>
+          <h2 class="fit" data-fit-force>{s.sections.proof.title}</h2>
           <p>{s.sections.proof.intro}</p>
         </header>
         <ul class="figures">
@@ -170,7 +170,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
                 <p>{tx(r.quote, lang)}</p>
                 <footer>
                   <span class="avatar" aria-hidden="true">{tx(r.by, lang).replace(/^(د\.|أ\.|Dr\.|Ms\.|Mr\.)\s*/, "").trim().charAt(0)}</span>
-                  <span class="who-r"><b>{tx(r.by, lang)}</b><span>{tx(r.role, lang)}</span></span>
+                  <span class="who-r"><b>{tx(r.by, lang)}</b><span>{tx(r.role, lang)}</span><span class="org">{tx(r.org, lang)}</span></span>
                 </footer>
               </blockquote>
             ))}
@@ -352,6 +352,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   .avatar { flex: none; inline-size: 42px; block-size: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--volt), #8fb0ff); color: #fff; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; }
   .who-r { display: grid; font-size: .84rem; line-height: 1.5; color: #9fb0cf; }
   .who-r b { color: #fff; font-weight: 600; font-size: .95rem; }
+  .who-r .org { color: #7f93bd; font-size: .8rem; }
   @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
 
   .rail-end { block-size: clamp(80px, 10vw, 120px); }

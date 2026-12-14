@@ -272,9 +272,10 @@ export const recommendations = [
     },
     by: { ar: "د. أحمد سعيد", en: "Dr. Ahmad Saeed" },
     role: {
-      ar: "استشاري جراحة مخ وأعصاب ومدير برنامج الإقامة، المستشفى السعودي الألماني – عسير",
-      en: "Consultant Neurosurgeon & Residency Program Director, Saudi German Hospital – Aseer",
+      ar: "مدير برنامج الإقامة",
+      en: "Program Director",
     },
+    org: { ar: "المستشفى السعودي الألماني – عسير", en: "Saudi German Hospital – Aseer" },
   },
   {
     quote: {
@@ -283,9 +284,10 @@ export const recommendations = [
     },
     by: { ar: "أ. عبير العقيلي", en: "Ms. Abeer Al-Aqeeli" },
     role: {
-      ar: "مديرة الشؤون الأكاديمية والتدريب، المستشفى السعودي الألماني – عسير",
-      en: "Academic & Training Affairs Manager, Saudi German Hospital – Aseer",
+      ar: "مديرة الشؤون الأكاديمية والتدريب",
+      en: "Academic & Training Affairs Manager",
     },
+    org: { ar: "المستشفى السعودي الألماني – عسير", en: "Saudi German Hospital – Aseer" },
   },
 ];
 

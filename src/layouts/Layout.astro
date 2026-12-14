@@ -176,7 +176,7 @@ const navItems = [
       const fitAll = () => {
         const en = document.documentElement.lang === "en";
         document.querySelectorAll(".fit").forEach((el) => {
-          if (en) { el.classList.add("fit-wrap"); return; }
+          if (en && !el.hasAttribute("data-fit-force")) { el.classList.add("fit-wrap"); return; }
           el.style.fontSize = "";
           el.classList.remove("fit-wrap");
           let size = parseFloat(getComputedStyle(el).fontSize);
