@@ -116,7 +116,7 @@ const navItems = [
     <footer class="foot">
       <div class="wrap foot-in">
         <p>© {year} {s.name}</p>
-        <p>{s.credit} - {lang === "en" ? "Contact:" : "للتواصل:"} <a class="foot-link" href={`tel:${contact.phone}`} dir="ltr">0564824329</a></p>
+        <p>{s.credit}{lang === "en" ? " · Contact: " : " - للتواصل: "} <a class="foot-link" href={`tel:${contact.phone}`} dir="ltr">0564824329</a></p>
       </div>
     </footer>
 
@@ -174,7 +174,9 @@ const navItems = [
 
       // يصغّر خط العناصر ذات الصنف fit حتى تتسع في سطر واحد
       const fitAll = () => {
+        const en = document.documentElement.lang === "en";
         document.querySelectorAll(".fit").forEach((el) => {
+          if (en) { el.classList.add("fit-wrap"); return; }
           el.style.fontSize = "";
           el.classList.remove("fit-wrap");
           let size = parseFloat(getComputedStyle(el).fontSize);

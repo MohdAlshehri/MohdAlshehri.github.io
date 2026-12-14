@@ -97,55 +97,55 @@ export const site = {
   },
   en: {
     name: "Mohammed Alshehri",
-    title: "Health Administration Specialist | Digital Transformation, Workflow Automation & Performance Monitoring",
-    classification: "Specialist classified by the Saudi Commission for Health Specialties",
+    title: "Healthcare Management Specialist | Digital Transformation, Workflow Automation & Performance Monitoring",
+    classification: "Classified Specialist, Saudi Commission for Health Specialties",
     location: "Aseer, Saudi Arabia",
     metaDescription:
-      "Mohammed Alshehri — a health administration specialist who turns paper-based processes in hospitals, academies and non-profits into working digital systems.",
+      "Mohammed Alshehri, a healthcare management specialist who turns paper-based processes in hospitals, academies and non-profits into digital systems that work.",
     heroLead: "I turn paper processes into digital systems that work.",
     heroBody:
-      "I start from the real need on the ground: analyse the process, map its flow, then build a simple system the team can use from day one. I work in healthcare operations and medical training, and deliver independent digital projects for non-profits, offices and individuals.",
-    heroCtaWork: "See the work",
+      "I start with the real need on the ground: I analyze the process, map how it flows, then build a simple system the team can use from day one. I work in healthcare operations and medical training, and I also deliver independent digital projects for non-profits, offices and individuals.",
+    heroCtaWork: "See my work",
     heroCtaContact: "Get in touch",
     focus: [
-      "Digital transformation",
-      "Healthcare operations",
-      "Digital product innovation",
-      "Workflow automation",
+      "Digital Transformation",
+      "Healthcare Operations",
+      "Digital Product Innovation",
+      "Workflow Automation",
     ],
-    nav: { work: "Healthcare", products: "Independent work",  journey: "Journey", proof: "Achievements", contact: "Contact" },
+    nav: { work: "Healthcare", products: "Independent Work", journey: "Journey", proof: "Achievements", contact: "Contact" },
     sections: {
       work: {
-        title: "Healthcare experience",
-        intro: "Projects delivered as part of my role in Academic Affairs at Saudi German Hospital – Aseer: processes that lived on paper and scattered sheets, and became systems. Tap “Before” to see where each one started.",
+        title: "Healthcare Experience",
+        intro: "Projects I delivered in my Academic Affairs role at Saudi German Hospital – Aseer: processes that once lived on paper and in scattered spreadsheets, now running as systems. Tap “Before” to see where each one started.",
       },
       products: {
-        title: "Independent projects",
+        title: "Independent Projects",
         intro: "Projects I delivered outside my hospital role, for charities, law firms and academics.",
       },
-      journey: { title: "Professional journey", intro: "I started in customer service and grew into leading digital transformation in medical training." },
-      proof: { title: "Achievements and certifications", intro: "Measurable results I have delivered, and learning I never stop." },
+      journey: { title: "Professional Journey", intro: "I started in customer service and grew into leading digital transformation in medical training." },
+      proof: { title: "Achievements & Certifications", intro: "Measurable results I’ve delivered, and learning that never stops." },
       contact: {
-        title: "Got a tiring process? I'll turn it into a system.",
-        intro: "I usually reply within one working day. WhatsApp is the fastest way.",
+        title: "Have a Tedious Process? I’ll Turn It into a System.",
+        intro: "I usually reply within one business day. WhatsApp is the fastest way to reach me.",
       },
     },
     strengths: [
-      { title: "Needs discovery", body: "I sit with the people who actually run the process and write down what happens before proposing anything." },
-      { title: "Analysis and mapping", body: "I break the process into steps, owners and data, and find where time is lost." },
-      { title: "Fast delivery", body: "I deliver a working prototype within days, test it in real use, then refine it." },
-      { title: "Precision", body: "I make sure every field and alert has a reason, and every document meets the required standard." },
+      { title: "Needs Discovery", body: "I sit with the people who actually run the process and document what really happens before proposing anything." },
+      { title: "Analysis & Process Mapping", body: "I break the process into steps, owners and data, and find where time is lost." },
+      { title: "Fast Delivery", body: "I deliver a working prototype within days, test it in real use, then refine it." },
+      { title: "Attention to Detail", body: "Every field and alert has a purpose, and every document meets the required standard." },
     ],
     labels: {
       before: "Before",
       after: "After",
       readCase: "Read the case study",
-      need: "The need",
-      approach: "The solution",
-      results: "The result",
+      need: "The Need",
+      approach: "The Solution",
+      results: "The Results",
       tools: "Tools",
       sector: "Sector",
-      role: "My role",
+      role: "My Role",
       back: "Back to projects",
       next: "Next project",
       prev: "Previous project",
@@ -153,22 +153,22 @@ export const site = {
       allWork: "All healthcare projects",
       allIndependent: "All independent projects",
       breadcrumb: "Breadcrumb",
-      backHome: "Back to the home page",
+      backHome: "Back to home page",
       langSwitch: "العربية",
       call: "Call",
       whatsapp: "WhatsApp",
       email: "Email",
       linkedin: "LinkedIn",
-      certs: "Courses and certifications",
-      recommend: "What colleagues say",
+      certs: "Courses & Certifications",
+      recommend: "What Colleagues Say",
       now: "Current",
-      tools_title: "Tools I use every day",
+      tools_title: "Tools I Use Every Day",
       viewToggle: "View",
-      employer: "Delivered in my Academic Affairs role, Saudi German Hospital – Aseer",
+      employer: "Delivered in my Academic Affairs role at Saudi German Hospital – Aseer",
       independent: "Independent project",
-      illustrative: "Preview is illustrative, with mock data.",
+      illustrative: "Illustrative preview with mock data.",
     },
-    credit: "Designed and built by Mohammed Alshehri",
+    credit: "Designed & built by Mohammed Alshehri",
     visits: "Site visits",
     visitSources: "Visit sources",
     statsLabel: "Site visit statistics",
@@ -186,7 +186,7 @@ export const journey = [
     period: { ar: "2018", en: "2018" },
     title: { ar: "بكالوريوس إدارة خدمات صحية ومستشفيات", en: "Bachelor of Health Services and Hospital Management" },
     place: { ar: "جامعة الملك عبدالعزيز", en: "King Abdulaziz University" },
-    body: { ar: "تخرجت بمعدل 4.12 من 5.", en: "Graduated with a GPA of 4.12 / 5." },
+    body: { ar: "تخرجت بمعدل 4.12 من 5.", en: "Graduated with a GPA of 4.12 out of 5." },
   },
   {
     period: { ar: "2021 – 2025", en: "2021 – 2025" },
@@ -194,23 +194,23 @@ export const journey = [
     place: { ar: "آفاق لخدمات الموارد البشرية", en: "Afaq Human Resources Services" },
     body: {
       ar: "أدرت بيانات العملاء ونظّمت الملفات إلكترونياً، وأعددت التقارير والمتابعة اليومية.",
-      en: "Managed client data and electronic files, prepared reports and ran daily follow-ups.",
+      en: "Managed client data and digital records, prepared reports and handled daily follow-ups.",
     },
   },
   {
     period: { ar: "2023 – 2024", en: "2023 – 2024" },
     title: { ar: "أخصائي تحول رقمي", en: "Digital Transformation Specialist" },
-    place: { ar: "جمعية الدعوة والإرشاد بالمجاردة", en: "Al-Majardah Da'wah and Guidance Association" },
+    place: { ar: "جمعية الدعوة والإرشاد بالمجاردة", en: "Da’wah and Guidance Association in Al-Majardah" },
     body: {
       ar: "أدرت المنصة الإلكترونية وحسّنت تجربة المستخدم، وبنيت الإجراءات التشغيلية وتابعت الأداء.",
-      en: "Managed the online platform and improved its user experience, built operating procedures and monitored performance.",
+      en: "Managed the association’s online platform and improved its user experience, built operating procedures and monitored performance.",
     },
   },
   {
     period: { ar: "تطوعي", en: "Volunteer" },
     title: { ar: "أخصائي تحول رقمي متطوع", en: "Volunteer Digital Transformation Specialist" },
     place: { ar: "جمعية الإسكان التنموي بجازان", en: "Jazan Development Housing Association" },
-    body: { ar: "تطوعت 203 ساعات، وبنيت خلالها لوحة إحصاءات المتطوعين.", en: "Volunteered 203 hours, including building a volunteer statistics dashboard." },
+    body: { ar: "تطوعت 203 ساعات، وبنيت خلالها لوحة إحصاءات المتطوعين.", en: "Contributed 203 volunteer hours, including building a volunteer statistics dashboard." },
   },
   {
     period: { ar: "مايو – أكتوبر 2026", en: "May – Oct 2026" },
@@ -218,7 +218,7 @@ export const journey = [
     place: { ar: "الشؤون الأكاديمية، المستشفى السعودي الألماني – عسير", en: "Academic Affairs, Saudi German Hospital – Aseer" },
     body: {
       ar: "نسّقت ملفات اعتماد برامج الإقامة، وأتمتّ إجراءات التدريب، ووحّدت المنصات التشغيلية في الأكاديمية.",
-      en: "Coordinated residency accreditation files, automated training procedures and unified the academy's operating platforms.",
+      en: "Coordinated residency program accreditation files, automated training procedures and unified the academy’s operating platforms.",
     },
   },
   {
@@ -228,7 +228,7 @@ export const journey = [
     place: { ar: "الشؤون الأكاديمية والتدريب، المستشفى السعودي الألماني – عسير", en: "Academic Affairs & Training, Saudi German Hospital – Aseer" },
     body: {
       ar: "دوام كامل. أنسّق برامج البورد السعودي والعربي، وملف الاعتماد المؤسسي مع الهيئة السعودية للتخصصات الصحية، وأتابع بيانات برامج الإقامة والمدربين والمتدربين وتقاريرها، وأشارك في عرض المستندات على فريق الهيئة أثناء زيارات الاعتماد.",
-      en: "Full time. I coordinate the Saudi Board and Arab Board programs and the institutional accreditation file with SCFHS, manage the data and reports of residency programs, trainers and trainees, and take part in presenting the documents to the SCFHS team during accreditation visits.",
+      en: "Full-time. I coordinate the Saudi Board and Arab Board programs and the institutional accreditation file with SCFHS, manage data and reporting for residency programs, trainers and trainees, and help present documentation to the SCFHS team during accreditation visits.",
     },
   },
 ];
@@ -237,19 +237,19 @@ export const journey = [
 export const achievements = [
   {
     figure: { ar: "من 64٪ إلى 77٪", en: "64% → 77%" },
-    label: { ar: "أسهمت في رفع درجة حوكمة الأكاديمية خلال شهرين", en: "Helped raise the academy's governance score in two months" },
+    label: { ar: "أسهمت في رفع درجة حوكمة الأكاديمية خلال شهرين", en: "Helped raise the academy’s governance score within two months" },
   },
   {
-    figure: { ar: "اعتماد كامل", en: "Full accreditation" },
-    label: { ar: "لبرنامج الإقامة في طب الأعصاب من الهيئة السعودية للتخصصات الصحية", en: "For the Neurology residency program from the Saudi Commission for Health Specialties" },
+    figure: { ar: "اعتماد كامل", en: "Full Accreditation" },
+    label: { ar: "لبرنامج الإقامة في طب الأعصاب من الهيئة السعودية للتخصصات الصحية", en: "Granted to the Neurology residency program by the Saudi Commission for Health Specialties" },
   },
   {
-    figure: { ar: "10 قاعات", en: "10 halls" },
-    label: { ar: "في نظام حجز رقمي موحد بدل الورق", en: "In one digital booking system, replacing paper" },
+    figure: { ar: "10 قاعات", en: "10 Halls" },
+    label: { ar: "في نظام حجز رقمي موحد بدل الورق", en: "Managed in one digital booking system instead of paper" },
   },
   {
-    figure: { ar: "قالب معتمد", en: "Adopted template" },
-    label: { ar: "قالب زيارات الاعتماد طُبّق على مستوى المؤسسة والبرامج", en: "Accreditation visit template adopted at institution and program level" },
+    figure: { ar: "قالب معتمد", en: "Adopted Template" },
+    label: { ar: "قالب زيارات الاعتماد طُبّق على مستوى المؤسسة والبرامج", en: "Accreditation visit template adopted at the institutional and program levels" },
   },
 ];
 
@@ -260,7 +260,7 @@ export const certifications = [
   { ar: "بناء منظومة حوكمة رقمية متكاملة — سنتينيال للتدريب", en: "Building an Integrated Digital Governance System — Centennial for Training" },
   { ar: "مهارات مؤشرات الأداء الرئيسية KPIs — أبعاد المعرفة", en: "Key Performance Indicators (KPIs) Skills — Dimensions of Knowledge" },
   { ar: "إدارة الموارد البشرية الشاملة — أبعاد المعرفة", en: "Comprehensive Human Resources Management — Dimensions of Knowledge" },
-  { ar: "إدارة علاقات العملاء CRM — أكاديمية منشآت", en: "Customer Relationship Management (CRM) — Munsha'at Academy" },
+  { ar: "إدارة علاقات العملاء CRM — أكاديمية منشآت", en: "Customer Relationship Management (CRM) — Monshaat Academy" },
   { ar: "دبلوم السكرتارية وإدارة المكاتب الحديثة — أكاديمية ماتاك", en: "Modern Secretarial & Office Management Diploma — MATACC Academy" },
 ];
 
@@ -268,7 +268,7 @@ export const recommendations = [
   {
     quote: {
       ar: "أظهر اهتماماً ممتازاً بالتفاصيل، ومنهجية منظمة في إعداد المستندات.",
-      en: "He has shown excellent attention to detail, a systematic approach to document preparation.",
+      en: "He has shown excellent attention to detail and a systematic approach to document preparation.",
     },
     by: { ar: "د. أحمد سعيد", en: "Dr. Ahmad Saeed" },
     role: {
@@ -297,5 +297,5 @@ export const tools = [
   "Microsoft Excel",
   "Notion",
   "Teamup",
-  { ar: "أدوات الذكاء الاصطناعي التوليدي", en: "Generative AI tools" },
+  { ar: "أدوات الذكاء الاصطناعي التوليدي", en: "Generative AI Tools" },
 ];

@@ -64,7 +64,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
 
       <!-- ============ طريقة العمل ============ -->
       <section class="method" aria-labelledby="method-title">
-        <h2 id="method-title" class="sr-only">{lang === "en" ? "How I work" : "طريقتي في العمل"}</h2>
+        <h2 id="method-title" class="sr-only">{lang === "en" ? "How I Work" : "طريقتي في العمل"}</h2>
         {s.strengths.map((st, i) => (
           <div class="m-item">
             <span class="m-ic"><Icon name={strengthIcons[i]} size={26} /></span>
@@ -130,7 +130,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
           {journey.map((j) => (
             <li class={j.current ? "current" : ""}>
               <span class="node"></span>
-              <span class="period">{j.current && <span class="now"><span class="pulse" aria-hidden="true"></span>{l.now}</span>}{tx(j.period, lang)}</span>
+              <span class="period">{j.current && <span class="now"><span class="pulse" aria-hidden="true"></span>{l.now}</span>}{j.current && <span class="sr-only">: </span>}{tx(j.period, lang)}</span>
               <div>
                 <h3 class="fit">{tx(j.title, lang)}</h3>
                 <p class="place fit">{tx(j.place, lang)}</p>

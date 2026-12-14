@@ -29,7 +29,7 @@ const days = L(["أحد", "اثنين", "ثلاثاء", "أربعاء", "خمي�
       <div class="side">
         <div class="req">
           <b>{L("طلب حجز جديد", "New booking request")}</b>
-          <span>{L("جهة خارجية: ورشة تدريبية", "External tenant: workshop")}</span>
+          <span>{L("جهة خارجية: ورشة تدريبية", "External booking: workshop")}</span>
           <span>{L("قاعة 3 — الثلاثاء 9:00", "Hall 3 — Tue 9:00")}</span>
           <em class="ok">{L("لا يوجد تعارض", "No clash")}</em>
         </div>
@@ -104,12 +104,12 @@ const days = L(["أحد", "اثنين", "ثلاثاء", "أربعاء", "خمي�
         <div><b>{L("طبيب مقيم — سنة ثانية", "Resident — PGY-2")}</b><small>{L("برنامج الباطنة", "Internal medicine")}</small></div>
       </div>
       <ul class="lic">
-        {[[L("ترخيص الهيئة", "SCFHS licence"), L("ساري حتى 2027", "Valid to 2027"), "ok"], ["BLS", L("ينتهي خلال 24 يوماً", "Expires in 24 days"), "warn"], ["ACLS", L("منتهٍ — يلزم التجديد", "Expired — renew"), "bad"], [L("الاختبار الشهري", "Monthly exam"), "84 / 100", "ok"]].map(([n, v, s]) => (
+        {[[L("ترخيص الهيئة", "SCFHS license"), L("ساري حتى 2027", "Valid to 2027"), "ok"], ["BLS", L("ينتهي خلال 24 يوماً", "Expires in 24 days"), "warn"], ["ACLS", L("منتهٍ — يلزم التجديد", "Expired — renew"), "bad"], [L("الاختبار الشهري", "Monthly exam"), "84 / 100", "ok"]].map(([n, v, s]) => (
           <li><span class={`pill ${s}`}></span><span class="ln">{n}</span><em class={s}>{v}</em></li>
         ))}
       </ul>
       <div class="att">
-        {[L("السيرة الذاتية", "CV"), L("الترخيص", "Licence"), L("الشهادات", "Certificates"), L("التقييمات", "Evaluations")].map((t) => <span>{t}</span>)}
+        {[L("السيرة الذاتية", "CV"), L("الترخيص", "License"), L("الشهادات", "Certificates"), L("التقييمات", "Evaluations")].map((t) => <span>{t}</span>)}
       </div>
     </div>
   )}
@@ -126,7 +126,7 @@ const days = L(["أحد", "اثنين", "ثلاثاء", "أربعاء", "خمي�
         {[0, 1, 2, 3].map((r) => (
           <div class="hr">{days.map((_, c) => <i class={`h${(r * 3 + c * 2) % 4}`}></i>)}</div>
         ))}
-        <small>{L("مشاركة الأطباء هذا الأسبوع", "Doctors' participation this week")}</small>
+        <small>{L("مشاركة الأطباء هذا الأسبوع", "Doctors’ participation this week")}</small>
       </div>
     </div>
   )}
@@ -137,7 +137,7 @@ const days = L(["أحد", "اثنين", "ثلاثاء", "أربعاء", "خمي�
       <div class="a">
         <span class="ai"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></span>
         <div>
-          <p>{L("عبّئ نموذج طلب الحجز للمستأجرين، وسيصلك تأكيد بالبريد بعد مراجعة التعارض. يلزم إرفاق خطاب الجهة.", "Fill in the tenant booking form; you'll get an email confirmation after a clash check. Attach the organisation's letter.")}</p>
+          <p>{L("عبّئ نموذج طلب الحجز للمستأجرين، وسيصلك تأكيد بالبريد بعد مراجعة التعارض. يلزم إرفاق خطاب الجهة.", "Fill in the external booking form. You’ll receive an email confirmation once availability is checked. Please attach your organization’s letter.")}</p>
           <span class="src">{L("المصدر: سياسة حجز القاعات، البند 3", "Source: Hall booking policy, item 3")}</span>
         </div>
       </div>
@@ -192,7 +192,7 @@ const days = L(["أحد", "اثنين", "ثلاثاء", "أربعاء", "خمي�
       <div class="loan">
         <div class="lh"><span>{L("قرض حسن — عضو 17", "Loan — member 17")}</span><em class="ok">{L("منتظم", "On track")}</em></div>
         <div class="steps">{Array.from({ length: 10 }).map((_, i) => <i class={i < 6 ? "paid" : ""}></i>)}</div>
-        <small>{L("سُدد 6 من 10 أقساط", "6 of 10 instalments paid")}</small>
+        <small>{L("سُدد 6 من 10 أقساط", "6 of 10 installments paid")}</small>
       </div>
     </div>
   )}
