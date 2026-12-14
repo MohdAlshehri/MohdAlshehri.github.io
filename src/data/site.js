@@ -272,8 +272,8 @@ export const recommendations = [
     },
     by: { ar: "د. أحمد سعيد", en: "Dr. Ahmad Saeed" },
     role: {
-      ar: "مدير برنامج الإقامة",
-      en: "Program Director",
+      ar: "استشاري أعصاب ومدير برنامج الإقامة",
+      en: "Neurology Consultant & Program Director",
     },
     org: { ar: "المستشفى السعودي الألماني – عسير", en: "Saudi German Hospital – Aseer" },
   },
