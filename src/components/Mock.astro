@@ -118,7 +118,7 @@ const days = L(["أحد", "اثنين", "ثلاثاء", "أربعاء", "خمي�
   {type === "report" && (
     <div class="body report">
       <ul class="tl">
-        {[["7:30", L("التقرير الصباحي — حالة جلطة دماغية", "Morning report — stroke case")], ["8:15", L("مرور سريري", "Ward round")], ["12:00", L("نادي المجلة", "Journal club")]].map(([t, n], i) => (
+        {[["7:30", L("التقرير الصباحي — مناقشة حالة سريرية", "Morning report — clinical case discussion")], ["8:15", L("مرور سريري", "Ward round")], ["12:00", L("نادي المجلة", "Journal club")]].map(([t, n], i) => (
           <li class={i === 0 ? "now" : ""}><time>{t}</time><span>{n}</span></li>
         ))}
       </ul>
