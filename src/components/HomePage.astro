@@ -132,7 +132,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
               <span class="node"></span>
               <span class="period">{j.current && <span class="now"><span class="pulse" aria-hidden="true"></span>{l.now}</span>}{j.current && <span class="sr-only">: </span>}{tx(j.period, lang)}</span>
               <div>
-                <h3 class="fit">{tx(j.title, lang)}</h3>
+                <h3 class="fit">{(() => { const t = tx(j.title, lang); const m = t.match(/^(.*?)\s*(\([^)]*\))$/); return m ? <>{m[1]} <span class="tag-small">{m[2]}</span></> : t; })()}</h3>
                 <p class="place fit">{tx(j.place, lang)}</p>
                 <p class="jbody">{tx(j.body, lang)}</p>
               </div>
@@ -316,7 +316,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   .place { color: var(--ink); margin-block: 2px 8px; font-weight: 500; }
   .jbody { color: var(--slate); max-width: 40rem; }
   /* سطر واحد يصغر تلقائياً ليتسع */
-  .fit, .work h3.fit { white-space: nowrap; text-wrap: nowrap; overflow: hidden; }
+  .fit, .work h3.fit { white-space: nowrap; text-wrap: nowrap; overflow: hidden; padding-block: .12em; }
   .journey li > div, .work-text, .p-text { min-width: 0; }
   /* الخبرة الحالية */
   .journey li.current { border: 1.5px solid var(--volt); border-radius: 18px; background: var(--white); padding: 22px 22px; margin-block: 8px; box-shadow: 0 18px 36px -28px rgba(44,102,255,.55); }
@@ -358,6 +358,7 @@ const strengthIcons = ["discover", "flow", "spark", "precise"];
   .avatar { flex: none; inline-size: 42px; block-size: 42px; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(135deg, var(--volt), #8fb0ff); color: #fff; font-family: var(--f-display); font-weight: 700; font-size: 1.1rem; }
   .who-r { display: grid; font-size: .84rem; line-height: 1.5; color: #9fb0cf; }
   .who-r b { color: #fff; font-weight: 600; font-size: .95rem; }
+  .tag-small { font-size: .62em; font-weight: 500; color: var(--slate); vertical-align: middle; }
   .who-r .org { color: #7f93bd; font-size: .8rem; }
   @media (max-width: 860px) { .proof-grid { grid-template-columns: 1fr; } }
 
