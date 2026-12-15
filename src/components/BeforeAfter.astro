@@ -24,7 +24,7 @@ const srText = lang === "en"
       <span class="clip"></span>
     </div>
     <div class="system">
-      <Mock type={project.mock} lang={lang} title={title} />
+      <Mock type={project.mock} lang={lang} title={project.mockTitle ? tx(project.mockTitle, lang) : title} />
     </div>
   </div>
   <figcaption>
@@ -38,10 +38,10 @@ const srText = lang === "en"
 
 <style>
   .ba { margin: 0; }
-  .stage { position: relative; aspect-ratio: 16 / 11; container-type: inline-size; }
+  .stage { position: relative; aspect-ratio: 16 / 11; container-type: inline-size; display: grid; }
   .sm .stage { aspect-ratio: 4 / 3; }
   .lg .stage { aspect-ratio: 16 / 10; }
-  .sheet, .system { position: absolute; inset: 0; transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), filter .55s; }
+  .sheet, .system { position: relative; grid-area: 1 / 1; min-inline-size: 0; transition: opacity .55s ease, transform .55s cubic-bezier(.2,.7,.2,1), filter .55s; }
 
   .sheet {
     background:

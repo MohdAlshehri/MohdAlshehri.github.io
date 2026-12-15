@@ -180,7 +180,7 @@ const navItems = [
           el.style.fontSize = "";
           el.classList.remove("fit-wrap");
           let size = parseFloat(getComputedStyle(el).fontSize);
-          const min = Math.max(11, size * (parseFloat(el.dataset.fitMin) || 0.66));
+          const min = Math.max(parseFloat(el.dataset.fitFloor) || 11, size * (parseFloat(el.dataset.fitMin) || 0.66));
           while (el.scrollWidth > el.clientWidth + 1 && size > min) {
             size -= 0.5;
             el.style.setProperty("font-size", size + "px", "important");

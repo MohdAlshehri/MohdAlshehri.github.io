@@ -9,6 +9,7 @@
 export const projects = [
   // ------------------------------------------------------------ WORK
   {
+    mockTitle: { ar: "ملف الاعتماد المؤسسي", en: "Institutional Accreditation File" },
     slug: "institutional-accreditation",
     group: "work",
     mock: "accreditation",
@@ -135,14 +136,15 @@ export const projects = [
     tools: ["Google Forms", "Google Drive", "Google Sheets", "Data Studio"],
   },
   {
+    fitTitle: true,
     slug: "academy-statistics-portal",
     group: "work",
     mock: "portal",
     year: "2026",
     title: { ar: "بوابة إحصاءات وفوترة الأكاديمية", en: "Academy Statistics & Billing Portal" },
     summary: {
-      ar: "بوابة حية ثنائية اللغة تجمع التدريب السريري والإقامة ودعم الحياة والتعليم المستمر في شاشة واحدة.",
-      en: "A live bilingual portal that brings clinical training, residency, life support and CPD together in one view.",
+      ar: "بوابة حية ثنائية اللغة تجمع التدريب السريري ودورات دعم الحياة وبرامج البورد السعودي والعربي والتطوير المهني CPD في شاشة واحدة.",
+      en: "A live bilingual portal that brings clinical training, life support courses, Saudi and Arab Board programs, and CPD together in one view.",
     },
     sector: { ar: "إدارة أكاديمية", en: "Academy Management" },
     role: { ar: "تصميم البيانات واللوحات، بناء البوابة بأدوات الذكاء الاصطناعي", en: "Data and dashboard design; portal built with AI tools" },
@@ -157,12 +159,12 @@ export const projects = [
     approach: {
       ar: [
         "صممت قالب بيانات رئيسياً موحداً لكل قسم: إعدادات، ملف المتدربين، سجل التدوير والفوترة، الملخص المالي.",
-        "بنيت لوحات منفصلة للتدريب السريري والإقامة ودعم الحياة والتعليم المستمر.",
+        "بنيت لوحات منفصلة لأقسام: التدريب السريري، ودورات دعم الحياة، وبرامج البورد السعودي والعربي، والتطوير المهني CPD.",
         "جعلت البوابة تتحدث تلقائياً كلما تغيّرت البيانات، مع عرض خاص للجهات الشريكة.",
       ],
       en: [
         "Designed a unified master data template for each section: settings, trainee records, rotation and billing log, and financial summary.",
-        "Built separate dashboards for clinical training, residency, life support and CPD.",
+        "Built separate dashboards for each section: clinical training, life support courses, Saudi and Arab Board programs, and CPD.",
         "Made the portal update automatically whenever data changes, with a dedicated view for partner institutions.",
       ],
     },
