@@ -248,6 +248,10 @@ export const achievements = [
     label: { ar: "في نظام حجز رقمي موحد بدل الورق", en: "Managed in one digital booking system instead of paper" },
   },
   {
+    figure: { ar: "تحضير مؤتمت", en: "Automated Attendance" },
+    label: { ar: "حوّلت تحضير الأطباء المقيمين من الورق إلى نظام رقمي مؤتمت", en: "Turned paper-based resident attendance into an automated digital system" },
+  },
+  {
     figure: { ar: "قالب معتمد", en: "Adopted Template" },
     label: { ar: "قالب زيارات الاعتماد طُبّق على مستوى المؤسسة والبرامج", en: "Accreditation visit template adopted at the institutional and program levels" },
   },
